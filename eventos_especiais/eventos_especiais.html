@@ -1,303 +1,304 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Eventos Especiais | Paraíso Villas & Spa</title>
-
+  <meta name="theme-color" content="#f9f4ea">
+  <meta name="description" content="Galeria de eventos especiais do Paraíso Villas &amp; Spa. Jantares vínicos, celebrações e experiências que já aconteceram no Paraíso.">
+  <title>Eventos Especiais | Paraíso Villas &amp; Spa</title>
+  <link rel="icon" href="../assets/img/logo-dark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
   <style>
-    :root {
-      --terracotta: #a96850;
-      --terracotta-dark: #89513e;
-      --background: #f8f5f0;
-      --text: #403a35;
-      --muted: #776e66;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
-      color: var(--text);
-    }
-
-    header {
-      text-align: center;
-      padding: 38px 20px 24px;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(27px, 5vw, 38px);
-      font-weight: 500;
-      letter-spacing: 1px;
-    }
-
-    .intro {
-      max-width: 650px;
-      margin: 0 auto;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    main {
-      width: min(100% - 32px, 900px);
-      margin: 0 auto;
-      padding: 10px 0 40px;
-    }
-
-    #gallery {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-
-    .event-card {
-      overflow: hidden;
-      background: var(--white);
-      border: 1px solid #e7ddd5;
-      border-radius: 12px;
-    }
-
-    .event-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 650px;
+    /* A imagem do evento é um programa/cartaz: mostramos o ficheiro inteiro,
+       sem cortes, sobre o fundo areia. */
+    #gallery .event-card img {
+      aspect-ratio: 2 / 3;
       object-fit: contain;
-      background: #eee8e1;
+      background: #e8dccb;
+      padding: 0.4rem;
     }
 
-    .event-description {
-      padding: 16px 20px;
-    }
-
-    .event-description h2 {
-      margin: 0;
-      color: var(--terracotta-dark);
-      font-family: 'Lato', Arial, sans-serif;
-      font-size: 28px;
-      font-weight: 300;
-      overflow-wrap: anywhere;
-    }
-
-    .status {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .back-button {
+    #gallery .event-card__media a {
       display: block;
-      width: fit-content;
-      margin: 30px auto 0;
-      padding: 13px 24px;
-      border: 1px solid var(--terracotta);
-      border-radius: 6px;
-      color: var(--terracotta-dark);
-      text-decoration: none;
-      text-align: center;
-      transition: background 0.2s, color 0.2s;
+      cursor: zoom-in;
     }
 
-    .back-button:hover {
-      background: var(--terracotta);
-      color: var(--white);
+    .event-card__actions {
+      margin-top: 0.9rem;
     }
 
-    footer {
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
+    .event-card__actions .btn {
+      min-height: 40px;
+      padding: 0.7rem 1.15rem 0.55rem;
+      font-size: 0.7rem;
     }
   </style>
 </head>
+<body data-page="especiais">
 
-<body>
-  <header>
-    <h1>Eventos Especiais</h1>
-    <p class="intro">
-      No Paraíso Villas & Spa, cada ocasião pode tornar-se
-      num momento especial. Descubra as nossas propostas
-      e inspire-se para o seu próximo evento.
-    </p>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="../index.html" aria-label="Paraíso Villas &amp; Spa — página inicial">
+      <img class="brand-light" src="../assets/img/logo-light.svg" alt="Paraíso Villas &amp; Spa">
+      <img class="brand-dark" src="../assets/img/logo-dark.svg" alt="" aria-hidden="true">
+    </a>
+
+    <nav class="site-nav" aria-label="Navegação principal" data-i18n-aria-label="nav.main">
+      <a href="../index.html" data-i18n="nav.home">Início</a>
+      <a href="../eventos.html" data-i18n="nav.allEvents">Todos os eventos</a>
+      <a href="https://www.paraisovillas.pt/pt/villas" target="_blank" rel="noopener" data-i18n="nav.villas">Villas</a>
+      <a class="btn btn--cream" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
+
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-menu__toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Idioma" data-i18n-aria-label="lang.label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+          </svg>
+          <span data-lang-code>PT</span>
+        </button>
+
+        <div class="lang-menu__panel" hidden>
+          <button type="button" data-set-lang="pt" lang="pt" aria-pressed="true">Português</button>
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button>
+          <button type="button" data-set-lang="fr" lang="fr" aria-pressed="false">Français</button>
+          <button type="button" data-set-lang="es" lang="es" aria-pressed="false">Español</button>
+        </div>
+      </div>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu" data-i18n-aria-label="nav.openMenu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
+  <div class="mobile-backdrop" id="mobileBackdrop" data-open="false"></div>
+
+  <div class="mobile-nav" id="mobileNav" data-open="false" aria-label="Menu">
+    <nav class="mobile-nav__links" aria-label="Navegação móvel" data-i18n-aria-label="nav.mobile">
+      <a href="../index.html" data-i18n="nav.home">Início</a>
+      <a href="../eventos.html" data-i18n="nav.allEvents">Todos os eventos</a>
+      <a href="https://www.paraisovillas.pt/pt/villas" target="_blank" rel="noopener" data-i18n="nav.villas">Villas</a>
+      <a href="../carta_rest.pdf" target="_blank" rel="noopener" data-i18n="nav.restaurantMenu">Carta do restaurante</a>
+      <a href="../carta_spa.pdf" target="_blank" rel="noopener" data-i18n="nav.spaMenu">Carta do spa</a>
+      <a class="btn btn--outline" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
+    </nav>
+
+    <div class="mobile-nav__langs" role="group" aria-label="Idioma" data-i18n-aria-label="lang.label">
+      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+
+    <div class="mobile-nav__contact">
+      <strong data-i18n="nav.eventContacts">Contactos para eventos</strong>
+      <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+      <a href="tel:+351912426598">+351 912 426 598</a>
+      <span data-i18n="footer.location">Pevidém · Guimarães</span>
+    </div>
+  </div>
+
   <main>
-    <section id="gallery">
-      <p class="status">A procurar fotografias...</p>
+
+    <section class="hero">
+      <img class="hero__media" src="../assets/img/aniversarios.jpg" alt="Champanhe preparado para um evento especial no Paraíso" data-i18n-alt="esp.hero.alt">
+      <div class="hero__inner">
+        <p class="kicker">Paraíso Villas &amp; Spa</p>
+        <h1 data-i18n="nav.special">Eventos Especiais</h1>
+        <p class="hero__lead" data-i18n="esp.hero.lead">Momentos únicos. Experiências memoráveis. Uma memória de alguns dos encontros que já aconteceram no Paraíso.</p>
+        <div class="hero__actions">
+          <a class="btn btn--cream" href="#galeria" data-i18n="esp.hero.cta">Ver galeria</a>
+          <a class="btn btn--ghost" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
+        </div>
+      </div>
     </section>
 
-    <a class="back-button" href="../index.html">
-      Voltar à página inicial
-    </a>
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="esp.gallery.kicker">Galeria</span>
+            <h2 data-i18n="esp.gallery.title">Experiências que ficaram</h2>
+          </div>
+          <p data-i18n="esp.gallery.text">Jantares vínicos, celebrações privadas e encontros à mesa. Cada imagem é um convite para imaginar o seu próximo evento no Paraíso.</p>
+        </div>
+
+        <div class="gallery" id="gallery" aria-label="Fotografias dos eventos especiais">
+          <p class="status" data-i18n="esp.gallery.loading">A procurar fotografias...</p>
+        </div>
+
+        <p class="gallery-note"><span data-i18n="esp.note">Quer organizar um evento especial connosco? Escreva para</span> <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>.</p>
+      </div>
+    </section>
+
+    <section class="contact-band">
+      <div class="contact-band__inner reveal">
+        <p class="kicker" data-i18n="eventos.contact.kicker">Vamos planear juntos</p>
+        <h2 data-i18n="eventos.contact.title">O seu evento começa aqui</h2>
+        <p data-i18n="eventos.contact.text">Partilhe a sua ideia connosco e descubra as possibilidades que o Paraíso tem para o seu evento.</p>
+        <a class="btn btn--cream" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
+        <div class="contact-meta">
+          <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+          <a href="tel:+351912426598">+351 912 426 598</a>
+          <span data-i18n="footer.location">Pevidém · Guimarães</span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer>Paraíso Villas & Spa</footer>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/img/logo-dark.svg" alt="Paraíso Villas &amp; Spa">
+        <p data-i18n="footer.tagline">Um lugar para ficar, respirar e estar presente. Villas, restaurante, spa e eventos num só refúgio.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/paraiso.villas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Paraíso Villas &amp; Spa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/paraisorest1995villasspa/" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Paraíso Villas &amp; Spa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
 
+      <nav class="footer-col" aria-label="O Paraíso" data-i18n-aria-label="footer.aboutNav">
+        <strong data-i18n="footer.about">O Paraíso</strong>
+        <a href="../index.html" data-i18n="footer.information">Informação</a>
+        <a href="../eventos.html" data-i18n="nav.allEvents">Todos os eventos</a>
+        <a href="https://www.paraisovillas.pt/pt/villas" target="_blank" rel="noopener" data-i18n="nav.villas">Villas</a>
+        <a href="../carta_rest.pdf" target="_blank" rel="noopener" data-i18n="home.hero.meta.restaurant">Restaurante</a>
+        <a href="../carta_spa.pdf" target="_blank" rel="noopener">Health Club &amp; Spa</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Eventos" data-i18n-aria-label="footer.eventsNav">
+        <strong data-i18n="footer.events">Eventos</strong>
+        <a href="../eventos.html#empresariais" data-i18n="footer.eventsBiz">Eventos empresariais</a>
+        <a href="../eventos.html#celebracoes" data-i18n="footer.celebrations">Celebrações</a>
+        <a href="../eventos.html#catering" data-i18n="footer.catering">Catering</a>
+        <a href="../eventos.html#despedidas" data-i18n="footer.hen">Despedidas de solteira</a>
+        <a href="../eventos.html#wellness" data-i18n="footer.wellness">Wellness</a>
+      </nav>
+
+      <div class="footer-col">
+        <strong data-i18n="footer.contacts">Contactos</strong>
+        <a href="tel:+351912426598">+351 912 426 598</a>
+        <a href="tel:+351253535468">253 535 468</a>
+        <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+        <span data-i18n="footer.location">Pevidém · Guimarães</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span data-i18n="footer.rnet">Empreendimento Turístico · RNET 1461</span>
+      <nav aria-label="Informação legal" data-i18n-aria-label="footer.legal">
+        <a href="https://www.paraisovillas.pt/pt/politica-de-privacidade" target="_blank" rel="noopener" data-i18n="footer.privacy">Política de Privacidade</a>
+        <a href="https://www.paraisovillas.pt/pt/termos-e-condicoes" target="_blank" rel="noopener" data-i18n="footer.terms">Termos e Condições</a>
+        <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener" data-i18n="footer.complaints">Livro de Reclamações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/i18n.js"></script>
   <script>
-    // Escreve aqui os nomes exatos das fotos que estão na pasta
+    /*
+      FOTOGRAFIAS DOS EVENTOS ESPECIAIS
+      ---------------------------------
+      Para acrescentar uma nova fotografia:
+      1. Coloque o ficheiro nesta pasta (eventos_especiais/).
+      2. Acrescente uma entrada à lista abaixo, com uma chave de tradução
+         (os textos vivem em assets/js/i18n.js).
+    */
     const FOTOS = [
-      "Jantar Vínico nov 2026",
-      // "foto2.png"
+      {
+        ficheiro: "Jantar Vínico nov 2026.jpeg",
+        i18n: "esp.photo1"
+      }
     ];
 
-    // Plano B automático (só se a lista acima estiver vazia)
-    const owner = "rececaoparaiso1995-spec";
-    const repo = "InfoHotel";          // na outra repo: "eventor-qr"
-    const folder = "eventos_especiais"; // na outra repo: "eventos-especiais"
-
     const gallery = document.getElementById("gallery");
-    const EXT = /\.(jpe?g|png|gif|webp)$/i;
 
-    const limpar = nome => nome.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
-
-    function mostrar(nomes) {
+    function mostrar(fotos) {
       gallery.innerHTML = "";
-      if (!nomes.length) {
-        gallery.innerHTML = '<p class="status">Ainda não existem fotografias nesta secção.</p>';
+
+      if (!fotos.length) {
+        gallery.innerHTML =
+          '<p class="status">' + ParaisoI18N.t("esp.gallery.empty") + "</p>";
         return;
       }
-      nomes.forEach(nome => {
+
+      fotos.forEach((foto) => {
+        const titleText = ParaisoI18N.t(foto.i18n + ".title");
+        const dateText = ParaisoI18N.t(foto.i18n + ".date");
+        const descText = ParaisoI18N.t(foto.i18n + ".desc");
+
         const card = document.createElement("article");
         card.className = "event-card";
 
+        const media = document.createElement("div");
+        media.className = "event-card__media";
+
+        const link = document.createElement("a");
+        link.href = encodeURI(foto.ficheiro);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute(
+          "aria-label",
+          ParaisoI18N.t("esp.gallery.openAria", { title: titleText })
+        );
+
         const img = document.createElement("img");
-        img.src = encodeURI(nome); // caminho relativo, na mesma pasta da página
-        img.alt = limpar(nome);
+        img.src = encodeURI(foto.ficheiro);
+        img.alt = titleText;
         img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", () => {
+          media.innerHTML =
+            '<div class="image-placeholder"><span>' +
+            ParaisoI18N.t("esp.gallery.imageError") +
+            "</span></div>";
+        });
 
-        const desc = document.createElement("div");
-        desc.className = "event-description";
-        const titulo = document.createElement("h2");
-        titulo.textContent = limpar(nome);
+        link.appendChild(img);
+        media.appendChild(link);
 
-        desc.appendChild(titulo);
-        card.appendChild(img);
-        card.appendChild(desc);
+        const body = document.createElement("div");
+        body.className = "event-card__body";
+
+        const title = document.createElement("h2");
+        title.textContent = titleText;
+
+        const desc = document.createElement("p");
+        desc.textContent = dateText ? dateText + " — " + descText : descText;
+
+        const actions = document.createElement("div");
+        actions.className = "event-card__actions";
+
+        const action = document.createElement("a");
+        action.className = "btn btn--outline";
+        action.href = encodeURI(foto.ficheiro);
+        action.target = "_blank";
+        action.rel = "noopener";
+        action.textContent = ParaisoI18N.t("esp.gallery.viewProgram");
+
+        actions.appendChild(action);
+
+        body.append(title, desc, actions);
+        card.append(media, body);
         gallery.appendChild(card);
       });
     }
 
-    async function loadImages() {
-      if (FOTOS.length) { mostrar(FOTOS); return; }
-      try {
-        const r = await fetch(
-          `https://api.github.com/repos/${owner}/${repo}/contents/${folder}`
-        );
-        if (!r.ok) throw new Error("Erro " + r.status);
-        const files = await r.json();
-        mostrar(
-          files
-            .filter(f => f.type === "file" && EXT.test(f.name))
-            .map(f => f.name)
-            .sort((a, b) => a.localeCompare(b, "pt", { numeric: true }))
-        );
-      } catch (e) {
-        gallery.innerHTML =
-          '<p class="status">Não foi possível carregar as fotografias (' +
-          e.message + ').</p>';
-      }
-    }
+    document.addEventListener("languagechange", () => mostrar(FOTOS));
 
-    loadImages();
-
-    const owner = "rececaoparaiso1995-spec";
-    const repo = "InfoHotel";
-    const folder = "eventos_especiais";
-    const gallery = document.getElementById("gallery");
-
-    const imageExtensions = [
-      ".jpg", ".jpeg", ".png", ".webp", ".gif"
-    ];
-
-    async function loadImages() {
-      try {
-        const apiUrl =
-          `https://api.github.com/repos/${owner}/${repo}/contents/${folder}`;
-
-        const response = await fetch(apiUrl, {
-          headers: {
-            "Accept": "application/vnd.github+json"
-          }
-        });
-
-        if (!response.ok) {
-          throw new Error("Não foi possível consultar a pasta.");
-        }
-
-        const files = await response.json();
-
-        const images = files
-          .filter(file =>
-            file.type === "file" &&
-            imageExtensions.some(ext =>
-              file.name.toLowerCase().endsWith(ext)
-            )
-          )
-          .sort((a, b) =>
-            a.name.localeCompare(b.name, "pt",
-              { numeric: true, sensitivity: "base" })
-          );
-
-        gallery.innerHTML = "";
-
-        if (images.length === 0) {
-          gallery.innerHTML = `
-            <p class="status">
-              Ainda não existem fotografias nesta secção.
-              Volte mais tarde para descobrir os nossos eventos.
-            </p>
-          `;
-          return;
-        }
-
-        images.forEach(file => {
-          const card = document.createElement("article");
-          card.className = "event-card";
-
-          const img = document.createElement("img");
-          img.src = file.download_url;
-          img.alt = file.name.replace(/\.[^.]+$/, "")
-            .replace(/[_-]+/g, " ");
-          img.loading = "lazy";
-
-          const description = document.createElement("div");
-          description.className = "event-description";
-
-          const title = document.createElement("h2");
-          title.textContent = file.name
-            .replace(/\.[^.]+$/, "")
-            .replace(/[_-]+/g, " ");
-
-          description.appendChild(title);
-          card.appendChild(img);
-          card.appendChild(description);
-          gallery.appendChild(card);
-        });
-
-      } catch (error) {
-        gallery.innerHTML = `
-          <p class="status">
-            Não foi possível carregar as fotografias.
-            Verifique a ligação à Internet e tente novamente.
-          </p>
-        `;
-      }
-    }
-
-    loadImages();
+    mostrar(FOTOS);
   </script>
 </body>
 </html>

@@ -1,499 +1,270 @@
-
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4eee2">
-  <meta name="description" content="Descubra os eventos do Paraíso Villas & Spa, em Guimarães.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f4ea">
+  <meta name="description" content="Descubra os eventos do Paraíso Villas &amp; Spa, em Guimarães: eventos empresariais, celebrações, catering, despedidas de solteira e experiências wellness.">
   <title>Eventos | Paraíso Villas &amp; Spa</title>
-
-  <style>
-    :root {
-      --creme: #f4eee2;
-      --branco: #fcfaf6;
-      --terracota: #ad704d;
-      --castanho: #392719;
-      --texto: #6d5847;
-      --linha: rgba(57, 39, 25, 0.16);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--branco);
-      color: var(--castanho);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    /* CABEÇALHO */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(244, 238, 226, 0.97);
-      border-bottom: 1px solid var(--linha);
-      backdrop-filter: blur(10px);
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      min-height: 82px;
-      margin: auto;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo img {
-      display: block;
-      width: 155px;
-      max-height: 60px;
-      object-fit: contain;
-    }
-
-    .header-contact {
-      font-size: 13px;
-      text-decoration: none;
-      border-bottom: 1px solid var(--terracota);
-      padding-bottom: 5px;
-      letter-spacing: 0.04em;
-    }
-
-    /* INTRODUÇÃO */
-
-    .hero {
-      background: var(--creme);
-      text-align: center;
-      padding: 85px 24px 58px;
-    }
-
-    .eyebrow {
-      color: var(--terracota);
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: bold;
-      margin: 0 0 18px;
-    }
-
-    h1, h2, .subtitle {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: normal;
-    }
-
-    h1 {
-      font-size: clamp(48px, 7vw, 78px);
-      line-height: 1.1;
-      letter-spacing: -2px;
-      margin: 0;
-    }
-
-    .hero-description {
-      max-width: 600px;
-      margin: 22px auto 0;
-      color: var(--texto);
-      font-size: 15px;
-    }
-
-    /* NAVEGAÇÃO DOS EVENTOS */
-
-    .event-nav {
-      max-width: 1000px;
-      margin: 35px auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .event-nav a {
-      display: inline-block;
-      padding: 9px 15px;
-      border: 1px solid rgba(173, 112, 77, 0.55);
-      border-radius: 30px;
-      font-size: 12px;
-      text-decoration: none;
-      transition: 0.2s ease;
-    }
-
-    .event-nav a:hover,
-    .event-nav a:focus-visible {
-      background: var(--terracota);
-      color: white;
-    }
-
-    /* SECÇÕES */
-
-    main {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 0 25px;
-    }
-
-    .event-section {
-      display: grid;
-      grid-template-columns: 0.85fr 1.5fr;
-      gap: 65px;
-      padding: 75px 0;
-      border-bottom: 1px solid var(--linha);
-      scroll-margin-top: 110px;
-    }
-
-    .event-number {
-      color: var(--terracota);
-      font-size: 11px;
-      letter-spacing: 3px;
-      margin: 0 0 17px;
-    }
-
-    h2 {
-      font-size: clamp(29px, 3.5vw, 42px);
-      line-height: 1.22;
-      letter-spacing: -0.7px;
-      margin: 0;
-    }
-
-    .subtitle {
-      color: var(--terracota);
-      font-size: clamp(21px, 2.5vw, 27px);
-      line-height: 1.4;
-      margin: 0 0 18px;
-    }
-
-    .event-description {
-      color: var(--texto);
-      font-size: 15px;
-      line-height: 1.95;
-      margin: 0;
-    }
-
-    /* CONTACTOS */
-
-    .contact-section {
-      margin: 65px 0;
-      padding: 55px 25px;
-      background: var(--creme);
-      text-align: center;
-      border: 1px solid var(--linha);
-    }
-
-    .contact-section h2 {
-      margin-bottom: 17px;
-    }
-
-    .contact-description {
-      max-width: 580px;
-      margin: 0 auto 28px;
-      color: var(--texto);
-      font-size: 14px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 16px 25px;
-    }
-
-    .contact-button {
-      display: inline-block;
-      background: var(--terracota);
-      color: white;
-      padding: 13px 23px;
-      text-decoration: none;
-      font-size: 13px;
-      letter-spacing: 0.3px;
-      transition: background 0.2s ease;
-    }
-
-    .contact-button:hover {
-      background: var(--castanho);
-    }
-
-    .contact-detail {
-      font-size: 13px;
-      text-underline-offset: 4px;
-      overflow-wrap: anywhere;
-    }
-
-    /* RODAPÉ */
-
-    footer {
-      background: var(--castanho);
-      color: var(--creme);
-      text-align: center;
-      padding: 30px 20px;
-      font-size: 12px;
-    }
-
-    footer p {
-      margin: 5px 0;
-    }
-
-    footer a {
-      color: var(--creme);
-      text-underline-offset: 4px;
-    }
-
-    /* TELEMÓVEIS */
-
-    @media (max-width: 700px) {
-      .header-inner {
-        min-height: 70px;
-        padding: 10px 17px;
-      }
-
-      .logo img {
-        width: 125px;
-        max-height: 48px;
-      }
-
-      .header-contact {
-        font-size: 11px;
-      }
-
-      .hero {
-        padding: 60px 20px 45px;
-      }
-
-      h1 {
-        letter-spacing: -1px;
-      }
-
-      .hero-description {
-        font-size: 14px;
-      }
-
-      .event-nav {
-        gap: 8px;
-      }
-
-      .event-nav a {
-        padding: 8px 11px;
-        font-size: 11px;
-      }
-
-      main {
-        padding: 0 22px;
-      }
-
-      .event-section {
-        grid-template-columns: 1fr;
-        gap: 17px;
-        padding: 45px 0;
-      }
-
-      .event-number {
-        margin-bottom: 10px;
-      }
-
-      .event-description {
-        font-size: 14px;
-        line-height: 1.85;
-      }
-
-      .contact-section {
-        margin: 40px 0;
-        padding: 38px 20px;
-      }
-
-      .contact-links {
-        flex-direction: column;
-        gap: 17px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      * {
-        transition: none !important;
-      }
-    }
-  </style>
+  <link rel="icon" href="assets/img/logo-dark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+<body data-page="eventos">
 
-<body>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="Paraíso Villas &amp; Spa — página inicial">
+      <img class="brand-light" src="assets/img/logo-light.svg" alt="Paraíso Villas &amp; Spa">
+      <img class="brand-dark" src="assets/img/logo-dark.svg" alt="" aria-hidden="true">
+    </a>
 
-  <header>
-    <div class="header-inner">
-      <a class="logo" href="index.html" aria-label="Página inicial">
-        <img src="logo-paraiso.png" alt="Paraíso Villas & Spa">
-      </a>
+    <nav class="site-nav" aria-label="Navegação principal" data-i18n-aria-label="nav.main">
+      <a href="index.html" data-i18n="nav.home">Início</a>
+      <a href="https://www.paraisovillas.pt/pt/villas" target="_blank" rel="noopener" data-i18n="nav.villas">Villas</a>
+      <a href="eventos_especiais/eventos_especiais.html" data-i18n="nav.special">Eventos especiais</a>
+      <a class="btn btn--cream" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
 
-      <a class="header-contact" href="#contactos">
-        Fale connosco
-      </a>
-    </div>
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-menu__toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Idioma" data-i18n-aria-label="lang.label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+          </svg>
+          <span data-lang-code>PT</span>
+        </button>
+
+        <div class="lang-menu__panel" hidden>
+          <button type="button" data-set-lang="pt" lang="pt" aria-pressed="true">Português</button>
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button>
+          <button type="button" data-set-lang="fr" lang="fr" aria-pressed="false">Français</button>
+          <button type="button" data-set-lang="es" lang="es" aria-pressed="false">Español</button>
+        </div>
+      </div>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu" data-i18n-aria-label="nav.openMenu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
-  <section class="hero">
-    <p class="eyebrow">Paraíso Villas &amp; Spa</p>
+  <div class="mobile-backdrop" id="mobileBackdrop" data-open="false"></div>
 
-    <h1>Eventos</h1>
-
-    <p class="hero-description">
-      Momentos especiais merecem um lugar à altura.
-      Descubra as possibilidades que temos para si.
-    </p>
-
-    <nav class="event-nav" aria-label="Navegação dos eventos">
-      <a href="#empresariais">Eventos empresariais</a>
-      <a href="#celebracoes">Batizados, Comunhões e Casamentos</a>
-      <a href="#aniversarios">Aniversários e Celebrações</a>
-      <a href="#catering">Catering e Gastronomia</a>
-      <a href="#despedidas">Despedidas de solteira</a>
-      <a href="#wellness">Retiros e Experiências Wellness</a>
+  <div class="mobile-nav" id="mobileNav" data-open="false" aria-label="Menu">
+    <nav class="mobile-nav__links" aria-label="Navegação móvel" data-i18n-aria-label="nav.mobile">
+      <a href="index.html" data-i18n="nav.home">Início</a>
+      <a href="https://www.paraisovillas.pt/pt/villas" target="_blank" rel="noopener" data-i18n="nav.villas">Villas</a>
+      <a href="eventos_especiais/eventos_especiais.html" data-i18n="nav.special">Eventos especiais</a>
+      <a href="carta_rest.pdf" target="_blank" rel="noopener" data-i18n="nav.restaurantMenu">Carta do restaurante</a>
+      <a href="carta_spa.pdf" target="_blank" rel="noopener" data-i18n="nav.spaMenu">Carta do spa</a>
+      <a class="btn btn--outline" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
     </nav>
-  </section>
+
+    <div class="mobile-nav__langs" role="group" aria-label="Idioma" data-i18n-aria-label="lang.label">
+      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+
+    <div class="mobile-nav__contact">
+      <strong data-i18n="nav.eventContacts">Contactos para eventos</strong>
+      <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+      <a href="tel:+351912426598">+351 912 426 598</a>
+      <span data-i18n="footer.location">Pevidém · Guimarães</span>
+    </div>
+  </div>
 
   <main>
 
-    <!-- 1. REUNIÕES E EVENTOS EMPRESARIAIS -->
-
-    <section class="event-section" id="empresariais">
-      <div>
-        <p class="event-number">01 / EVENTOS</p>
-        <h2>Reuniões e Eventos Empresariais</h2>
-      </div>
-
-      <div>
-        <p class="event-description">O Paraíso combina natureza, conforto e versatilidade para criar eventos corporativos memoráveis. Com espaços exclusivos, alojamento, gastronomia e uma equipa dedicada, oferecemos soluções completas para reuniões, formações, lançamentos de produto, team buildings e outros eventos empresariais, proporcionando uma experiência personalizada.</p>
-      </div>
-    </section>
-
-    <!-- 2. BATIZADOS, COMUNHÕES E CASAMENTOS -->
-
-    <section class="event-section" id="celebracoes">
-      <div>
-        <p class="event-number">02 / CELEBRAÇÕES</p>
-        <h2>Batizados, Comunhões e Casamentos</h2>
-      </div>
-
-      <div>
-        <p class="event-description">Há dias que merecem ser celebrados com todo o carinho. Criamos o ambiente perfeito para reunir família e amigos, celebrar novas etapas e transformar momentos especiais em recordações inesquecíveis. Da decoração à gastronomia, cada detalhe é pensado para tornar o dia verdadeiramente único.</p>
+    <section class="hero">
+      <img class="hero__media" src="assets/img/celebrar-hero.jpg" alt="Celebração no Paraíso Villas &amp; Spa" style="object-position:center 35%" data-i18n-alt="eventos.hero.alt">
+      <div class="hero__inner">
+        <p class="kicker">Paraíso Villas &amp; Spa</p>
+        <h1 data-i18n="footer.events">Eventos</h1>
+        <p class="hero__lead" data-i18n="eventos.hero.lead">Momentos especiais merecem um lugar à altura. Descubra as possibilidades que temos para si.</p>
+        <div class="hero__actions">
+          <a class="btn btn--cream" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
+          <a class="btn btn--ghost" href="#contactos" data-i18n="eventos.talk">Fale connosco</a>
+        </div>
       </div>
     </section>
 
-    <!-- 3. ANIVERSÁRIOS E CELEBRAÇÕES -->
+    <nav class="event-nav" aria-label="Navegação dos eventos">
+      <a href="#empresariais" data-i18n="eventos.nav.empresariais">Empresariais</a>
+      <a href="#celebracoes" data-i18n="ev.celebracoes.title">Batizados, Comunhões e Casamentos</a>
+      <a href="#aniversarios" data-i18n="eventos.nav.aniversarios">Aniversários</a>
+      <a href="#catering" data-i18n="footer.catering">Catering</a>
+      <a href="#brunch" data-i18n="eventos.nav.brunch">Brunch &amp; Coffee Break</a>
+      <a href="#despedidas" data-i18n="ev.despedidas.title">Despedidas de solteira</a>
+      <a href="#wellness" data-i18n="footer.wellness">Wellness</a>
+    </nav>
 
-    <section class="event-section" id="aniversarios">
-      <div>
-        <p class="event-number">03 / CELEBRAÇÕES</p>
-        <h2>Aniversários e Celebrações</h2>
-      </div>
+    <section class="section">
+      <div class="container">
+        <div class="page-intro reveal" style="margin-bottom:clamp(2.5rem,5vw,4rem)">
+          <span class="kicker" data-i18n="eventos.intro.kicker">O seu evento</span>
+          <h1 style="font-size:clamp(2.4rem,5vw,4rem)" data-i18n="eventos.intro.title">Feito à medida</h1>
+          <p data-i18n="eventos.intro.text">Do primeiro esboço ao último brinde, criamos experiências com identidade, cuidado e tempo. Conheça as ocasiões que podemos ajudar a organizar.</p>
+        </div>
 
-      <div>
-        <p class="subtitle">Mais um ano. Mil razões para celebrar.</p>
+        <div class="event-list">
 
-        <p class="event-description">Há momentos que pedem uma celebração à altura. Um aniversário especial, uma data marcante ou simplesmente a vontade de juntar quem mais importa. No Paraíso Villas &amp; Spa, cada festa ganha personalidade, encanto e o cenário ideal para celebrar sem pressa.</p>
+          <article class="event-row reveal" id="empresariais">
+            <div>
+              <span class="event-row__index" data-i18n="ev.empresariais.index">01 / Eventos</span>
+              <h2 data-i18n="ev.empresariais.title">Reuniões e Eventos Empresariais</h2>
+            </div>
+            <div class="event-row__body">
+              <p data-i18n="ev.empresariais.body">O Paraíso combina natureza, conforto e versatilidade para criar eventos corporativos memoráveis. Com espaços exclusivos, alojamento, gastronomia e uma equipa dedicada, oferecemos soluções completas para reuniões, formações, lançamentos de produto, team buildings e outros eventos empresariais, proporcionando uma experiência personalizada.</p>
+            </div>
+          </article>
+
+          <article class="event-row reveal" id="celebracoes">
+            <div>
+              <span class="event-row__index" data-i18n="ev.celebracoes.index">02 / Celebrações</span>
+              <h2 data-i18n="ev.celebracoes.title">Batizados, Comunhões e Casamentos</h2>
+            </div>
+            <div class="event-row__body">
+              <p data-i18n="ev.celebracoes.body">Há dias que merecem ser celebrados com todo o carinho. Criamos o ambiente perfeito para reunir família e amigos, celebrar novas etapas e transformar momentos especiais em recordações inesquecíveis. Da decoração à gastronomia, cada detalhe é pensado para tornar o dia verdadeiramente único.</p>
+            </div>
+          </article>
+
+          <article class="event-row reveal" id="aniversarios">
+            <div>
+              <span class="event-row__index" data-i18n="ev.aniversarios.index">03 / Celebrações</span>
+              <h2 data-i18n="ev.aniversarios.title">Aniversários e Celebrações</h2>
+            </div>
+            <div class="event-row__body">
+              <p class="event-row__lead" data-i18n="ev.aniversarios.lead">Mais um ano. Mil razões para celebrar.</p>
+              <p data-i18n="ev.aniversarios.body">Há momentos que pedem uma celebração à altura. Um aniversário especial, uma data marcante ou simplesmente a vontade de juntar quem mais importa. No Paraíso Villas &amp; Spa, cada festa ganha personalidade, encanto e o cenário ideal para celebrar sem pressa.</p>
+            </div>
+          </article>
+
+          <article class="event-row reveal" id="catering">
+            <div>
+              <span class="event-row__index" data-i18n="ev.catering.index">04 / Gastronomia</span>
+              <h2 data-i18n="ev.catering.title">Catering e Gastronomia</h2>
+            </div>
+            <div class="event-row__body">
+              <p class="event-row__lead" data-i18n="ev.catering.lead">Sabores que reúnem. Experiências que surpreendem.</p>
+              <p data-i18n="ev.catering.body">Porque todos os grandes momentos também se celebram à mesa. Uma proposta gastronómica pensada para surpreender, com sabores que despertam os sentidos e soluções adaptadas à natureza de cada evento. Levamos o prazer de bem receber a cada ocasião, com atenção ao detalhe e ao gosto de cada anfitrião. Podemos recebê-lo na nossa casa ou ir até à sua.</p>
+            </div>
+          </article>
+
+          <article class="event-row reveal" id="despedidas">
+            <div>
+              <span class="event-row__index" data-i18n="ev.despedidas.index">05 / Momentos especiais</span>
+              <h2 data-i18n="ev.despedidas.title">Despedidas de solteira</h2>
+            </div>
+            <div class="event-row__body">
+              <p class="event-row__lead" data-i18n="ev.despedidas.lead">Uma amizade. Uma nova aventura. Mil histórias para contar.</p>
+              <p data-i18n="ev.despedidas.body">Antes do grande dia, celebrem tudo o que vos une. Um encontro entre amigas, momentos de descontração, experiências especiais e tempo para aproveitar cada instante. Criamos o cenário ideal para uma despedida de solteira com personalidade, cumplicidade e aquele toque de magia que faz toda a diferença.</p>
+            </div>
+          </article>
+
+          <article class="event-row reveal" id="wellness">
+            <div>
+              <span class="event-row__index" data-i18n="ev.wellness.index">06 / Bem-estar</span>
+              <h2 data-i18n="ev.wellness.title">Retiros e Experiências Wellness</h2>
+            </div>
+            <div class="event-row__body">
+              <p class="event-row__lead" data-i18n="ev.wellness.lead">Abrande. Respire. Reconecte-se.</p>
+              <p data-i18n="ev.wellness.body">Há momentos em que o melhor plano é parar. Encontre espaço para respirar, recuperar o equilíbrio e voltar ao essencial. O Paraíso Villas &amp; Spa convida à criação de retiros e experiências de bem-estar onde a tranquilidade do ambiente, o cuidado e o tempo para si ganham um novo significado.</p>
+            </div>
+          </article>
+
+          <article class="event-row reveal" id="brunch">
+            <div>
+              <span class="event-row__index" data-i18n="ev.brunch.index">07 / Gastronomia</span>
+              <h2 data-i18n="ev.brunch.title">Brunch, Coffee Break &amp; Lunch Box</h2>
+            </div>
+            <div class="event-row__body">
+              <p class="event-row__lead" data-i18n="ev.brunch.lead">Bons momentos. Grandes ideias.</p>
+              <p data-i18n="ev.brunch.body1">Elevamos cada pausa a uma experiência de sabor. Do brunch ao coffee break, passando pelas lunch boxes, criamos soluções gastronómicas práticas e cuidadas para reuniões, eventos corporativos, encontros profissionais, momentos em família ou entre amigos.</p>
+              <p data-i18n="ev.brunch.body2">Porque os grandes negócios e amizades também se fazem à mesa.</p>
+            </div>
+          </article>
+
+        </div>
       </div>
     </section>
 
-    <!-- 4. CATERING E GASTRONOMIA -->
-
-    <section class="event-section" id="catering">
-      <div>
-        <p class="event-number">04 / GASTRONOMIA</p>
-        <h2>Catering e Gastronomia</h2>
-      </div>
-
-      <div>
-        <p class="subtitle">Sabores que reúnem. Experiências que surpreendem.</p>
-
-        <p class="event-description">Porque todos os grandes momentos também se celebram à mesa. Uma proposta gastronómica pensada para surpreender, com sabores que despertam os sentidos e soluções adaptadas à natureza de cada evento. Levamos o prazer de bem receber a cada ocasião, com atenção ao detalhe e ao gosto de cada anfitrião. Podemos recebê-lo na nossa casa ou ir até à sua.</p>
-      </div>
-    </section>
-
-    <!-- 5. DESPEDIDAS DE SOLTEIRA -->
-
-    <section class="event-section" id="despedidas">
-      <div>
-        <p class="event-number">05 / MOMENTOS ESPECIAIS</p>
-        <h2>Despedidas de solteira</h2>
-      </div>
-
-      <div>
-        <p class="subtitle">Uma amizade. Uma nova aventura. Mil histórias para contar.</p>
-
-        <p class="event-description">Antes do grande dia, celebrem tudo o que vos une. Um encontro entre amigas, momentos de descontração, experiências especiais e tempo para aproveitar cada instante. Criamos o cenário ideal para uma despedida de solteira com personalidade, cumplicidade e aquele toque de magia que faz toda a diferença.</p>
-      </div>
-    </section>
-
-    <!-- 6. RETIROS E EXPERIÊNCIAS WELLNESS -->
-
-    <section class="event-section" id="wellness">
-      <div>
-        <p class="event-number">06 / BEM-ESTAR</p>
-        <h2>Retiros e Experiências Wellness</h2>
-      </div>
-
-      <div>
-        <p class="subtitle">Abrande. Respire. Reconecte-se.</p>
-
-        <p class="event-description">Há momentos em que o melhor plano é parar. Encontre espaço para respirar, recuperar o equilíbrio e voltar ao essencial. O Paraíso Villas &amp; Spa convida à criação de retiros e experiências de bem-estar onde a tranquilidade do ambiente, o cuidado e o tempo para si ganham um novo significado.</p>
-      </div>
-    </section>
-
-    <!-- CONTACTOS -->
-
-    <section class="contact-section" id="contactos">
-      <p class="eyebrow">Vamos planear juntos</p>
-
-      <h2>O seu evento começa aqui</h2>
-
-      <p class="contact-description">
-        Entre em contacto connosco para partilhar a sua ideia
-        e descobrir as possibilidades para o seu evento.
-      </p>
-
-      <div class="contact-links">
-        <a
-          class="contact-button"
-          href="https://rececaoparaiso1995-spec.github.io/eventos-qr/personalizar.html">
-          Personalize o seu evento
-        </a>
-
-        <a class="contact-detail" href="mailto:eventos@paraisovillas.pt">
-          eventos@paraisovillas.pt
-        </a>
-
-        <a class="contact-detail" href="tel:+351912426598">
-          +351 912 426 598
-        </a>
+    <section class="contact-band" id="contactos">
+      <div class="contact-band__inner reveal">
+        <p class="kicker" data-i18n="eventos.contact.kicker">Vamos planear juntos</p>
+        <h2 data-i18n="eventos.contact.title">O seu evento começa aqui</h2>
+        <p data-i18n="eventos.contact.text">Entre em contacto connosco para partilhar a sua ideia e descobrir as possibilidades para o seu evento.</p>
+        <div class="hero__actions" style="justify-content:center">
+          <a class="btn btn--cream" href="https://rececaoparaiso1995-spec.github.io/eventos-qr/personalizar.html" data-i18n="eventos.contact.personalize">Personalize o seu evento</a>
+          <a class="btn btn--ghost" href="#" data-agenda data-i18n="nav.agenda">Agende a sua reunião</a>
+        </div>
+        <div class="contact-meta">
+          <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+          <a href="tel:+351912426598">+351 912 426 598</a>
+          <span data-i18n="footer.location">Pevidém · Guimarães</span>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
-    <p><strong>Paraíso Villas &amp; Spa</strong></p>
-    <p>
-      <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
-      &nbsp; · &nbsp;
-      <a href="tel:+351912426598">+351 912 426 598</a>
-    </p>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo-dark.svg" alt="Paraíso Villas &amp; Spa">
+        <p data-i18n="footer.tagline">Um lugar para ficar, respirar e estar presente. Villas, restaurante, spa e eventos num só refúgio.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/paraiso.villas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Paraíso Villas &amp; Spa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/paraisorest1995villasspa/" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Paraíso Villas &amp; Spa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="O Paraíso" data-i18n-aria-label="footer.aboutNav">
+        <strong data-i18n="footer.about">O Paraíso</strong>
+        <a href="index.html" data-i18n="footer.information">Informação</a>
+        <a href="eventos_especiais/eventos_especiais.html" data-i18n="nav.special">Eventos especiais</a>
+        <a href="carta_rest.pdf" target="_blank" rel="noopener" data-i18n="home.hero.meta.restaurant">Restaurante</a>
+        <a href="carta_spa.pdf" target="_blank" rel="noopener">Health Club &amp; Spa</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Eventos" data-i18n-aria-label="footer.eventsNav">
+        <strong data-i18n="footer.events">Eventos</strong>
+        <a href="eventos.html#empresariais" data-i18n="footer.eventsBiz">Eventos empresariais</a>
+        <a href="eventos.html#celebracoes" data-i18n="footer.celebrations">Celebrações</a>
+        <a href="eventos.html#catering" data-i18n="footer.catering">Catering</a>
+        <a href="eventos.html#despedidas" data-i18n="footer.hen">Despedidas de solteira</a>
+        <a href="eventos.html#wellness" data-i18n="footer.wellness">Wellness</a>
+      </nav>
+
+      <div class="footer-col">
+        <strong data-i18n="footer.contacts">Contactos</strong>
+        <a href="tel:+351912426598">+351 912 426 598</a>
+        <a href="tel:+351253535468">253 535 468</a>
+        <a href="mailto:eventos@paraisovillas.pt">eventos@paraisovillas.pt</a>
+        <span data-i18n="footer.location">Pevidém · Guimarães</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span data-i18n="footer.rnet">Empreendimento Turístico · RNET 1461</span>
+      <nav aria-label="Informação legal" data-i18n-aria-label="footer.legal">
+        <a href="https://www.paraisovillas.pt/pt/politica-de-privacidade" target="_blank" rel="noopener" data-i18n="footer.privacy">Política de Privacidade</a>
+        <a href="https://www.paraisovillas.pt/pt/termos-e-condicoes" target="_blank" rel="noopener" data-i18n="footer.terms">Termos e Condições</a>
+        <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener" data-i18n="footer.complaints">Livro de Reclamações</a>
+      </nav>
+    </div>
   </footer>
 
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/i18n.js"></script>
 </body>
 </html>
